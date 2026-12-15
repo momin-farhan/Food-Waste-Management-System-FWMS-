@@ -1,0 +1,10 @@
+node_modules/
+.env.txt
+.env
+.env.*
+!.env.example
+FWMS-setup-code.txt
+~$*.docx
+/FWMS_Mini_Project_Report.docx
+/MINI_PROJECT_REPORT_DATA.md
+/project report format.jpeg
