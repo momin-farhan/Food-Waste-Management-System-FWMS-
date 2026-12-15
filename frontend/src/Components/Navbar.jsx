@@ -1,50 +1,133 @@
-import { useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { HeartHandshake, Menu, Sprout, X } from 'lucide-react';
 
-function Navbar() {
-  const location = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [location.pathname]);
+const NAV_LINKS = [
+  { path: '/', label: 'Home' },
+  { path: '/about', label: 'About Us' },
+  { path: '/how-it-works', label: 'How It Works' },
+  { path: '/impact', label: 'Our Impact' },
+  { path: '/partners', label: 'NGO Partners' },
+  { path: '/volunteer', label: 'Volunteer' },
+  { path: '/faq', label: 'FAQ' },
+  { path: '/contact', label: 'Contact' },
+];
 
-  const links = [
-    { path: "/", label: "Home" },
-    { path: "/dashboard", label: "Dashboard" },
-    { path: "/add", label: "Add Donation" },
-    { path: "/pickup", label: "Pickup" },
-    { path: "/distribution", label: "Distribution" },
-    { path: "/reports", label: "Reports" },
-  ];
+export default function Navbar() {
+  const { pathname } = useLocation();
+  const [openForPath, setOpenForPath] = useState(null);
+  const menuOpen = openForPath === pathname;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpenForPath(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   return (
-    <nav className="topbar" aria-label="Main">
-      <div>
-        <Link className="brand" to="/">
-          <svg viewBox="0 0 40 40" width="40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#154e40"/><path fill="#d9fa86" d="M9 21h22a11 11 0 0 1-22 0M20 19Q19 8 31 8q0 11-11 11M18 19Q9 19 9 11q9 0 9 8"/></svg>
-          FWMS
+    <header className="sticky top-0 z-40 border-b border-[#DCE5DB] bg-white/95 backdrop-blur-md">
+      <div className="fwms-container flex min-h-[72px] items-center justify-between gap-3 py-2">
+        <Link
+          to="/"
+          className="inline-flex min-h-[44px] items-center gap-2.5 text-lg font-extrabold tracking-tight text-[#123D34]"
+        >
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#123D34] text-[#DEF68D]">
+            <Sprout className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-base sm:text-lg">NourishBridge</span>
+            <span className="block text-[11px] font-medium tracking-wide text-[#4C635A]">
+              Food Waste Management
+            </span>
+          </span>
         </Link>
-        <Link className="reports-link" to="/reports" aria-current={location.pathname === "/reports" ? "page" : undefined}>Reports ↗</Link>
-        <div className="mobile-tabs">
-          {[
-            ["/","Home","M3 10l9-7 9 7v11h-6v-7H9v7H3z"],
-            ["/dashboard","Track","M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"],
-            ["/add","Add","M12 4v16M4 12h16"],
-            ["/pickup","Pickup","M2 17V6h12v11H8M14 10h4l4 4v3h-2M14 17h2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"],
-            ["/distribution","Deliver","M3 7l9-4 9 4v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 5l9 5"]
-          ].map(([path,label,icon]) => (
-            <Link key={path} to={path} aria-current={location.pathname === path ? "page" : undefined}>
-              <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon}/></svg>
-              {label}
-            </Link>
-          ))}
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {NAV_LINKS.map((item) => {
+            const active = pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                aria-current={active ? 'page' : undefined}
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors ${
+                  active
+                    ? 'bg-[#123D34] text-white'
+                    : 'text-[#4C635A] hover:bg-[#EDF3EC] hover:text-[#123D34]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Link
+            to="/donate"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#12674E] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#123D34]"
+          >
+            <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+            <span>Donate Food</span>
+          </Link>
+
+          <button
+            type="button"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-[#DCE5DB] bg-white text-[#123D34] hover:bg-[#F6F7F0] lg:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-primary-nav"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setOpenForPath((prev) => (prev === pathname ? null : pathname))}
+          >
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
-        <div className="routes">
-          {links.map(({path,label}) => (
-            <Link key={path} to={path} aria-current={location.pathname === path ? "page" : undefined}>{label}</Link>
-          ))}
-        </div>
-        <Link className="admin-entry" to="/admin" aria-current={location.pathname === "/admin" ? "page" : undefined}>Admin</Link>
       </div>
-    </nav>
+
+      {menuOpen && (
+        <nav
+          id="mobile-primary-nav"
+          aria-label="Mobile navigation"
+          className="border-t border-[#DCE5DB] bg-white px-4 py-4 lg:hidden"
+        >
+          <ul className="grid gap-1.5">
+            {NAV_LINKS.map((item) => {
+              const active = pathname === item.path;
+              return (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center rounded-xl px-4 text-sm font-semibold transition-colors ${
+                      active
+                        ? 'bg-[#123D34] text-white'
+                        : 'text-[#172B24] hover:bg-[#F6F7F0]'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="pt-2">
+              <Link
+                to="/donate"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#12674E] px-4 text-sm font-semibold text-white"
+              >
+                <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                <span>Donate Surplus Food</span>
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }
-
-export default Navbar;

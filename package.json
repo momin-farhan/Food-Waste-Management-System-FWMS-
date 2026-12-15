@@ -1,5 +1,18 @@
 {
+  "name": "food-waste-management-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Food Waste Management System with separate public website, private admin panel, and shared Express/MySQL API",
+  "scripts": {
+    "dev": "concurrently -n API,PUBLIC,ADMIN -c green,cyan,magenta \"npm --prefix backend start\" \"npm --prefix frontend run dev\" \"npm --prefix admin run dev\"",
+    "build": "npm --prefix frontend run build && npm --prefix admin run build",
+    "lint": "npm --prefix frontend run lint && npm --prefix admin run lint",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install && npm --prefix admin install"
+  },
   "dependencies": {
     "axios": "^1.15.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
   }
 }

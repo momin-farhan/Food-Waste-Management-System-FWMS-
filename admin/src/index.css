@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --color-primary: #123D34;
+  --color-secondary: #12674E;
+  --color-accent: #DEF68D;
+  --color-bg: #F6F7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #EFF4EE;
+  --color-ink: #172B24;
+  --color-muted: #4C635A;
+  --color-border: #DCE5DB;
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --shadow-card: 0 8px 24px rgba(18, 61, 52, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --color-bg: #0B1916;
+    --color-surface: #112420;
+    --color-surface-alt: #17302A;
+    --color-ink: #EAF3EE;
+    --color-muted: #9EB7AC;
+    --color-border: #23423A;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --color-bg: #0B1916;
+  --color-surface: #112420;
+  --color-surface-alt: #17302A;
+  --color-ink: #EAF3EE;
+  --color-muted: #9EB7AC;
+  --color-border: #23423A;
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  input, select, textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+.admin-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.admin-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-ink);
+  padding: 0.625rem 0.875rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-input:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(18, 103, 78, 0.2);
+  outline: none;
+}
+
+.admin-muted {
+  color: var(--color-muted);
+}
+
+.admin-border {
+  border-color: var(--color-border);
+}
+
+.admin-surface-alt {
+  background-color: var(--color-surface-alt);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  padding: 0;
+  max-width: min(92vw, 32rem);
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(7, 22, 18, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
